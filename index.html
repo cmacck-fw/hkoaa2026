@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HKOAA 2026 Preparation Portal</title>
+    <!-- Tailwind CSS (Offline Fallback Built-In via basic styles, but uses CDN when connected) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        space: {
+                            50: '#f0f3ff',
+                            100: '#e1e7ff',
+                            900: '#0b0f19',
+                            950: '#030712'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Offline Fallback Styles if Tailwind CDN fails to load */
+        body {
+            background-color: #030712;
+            color: #f3f4f6;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .star-bg {
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 40px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; color: black !important; }
+            .print-card { page-break-inside: avoid; border: 1px solid #ccc !important; color: black !important; background: white !important; }
+        }
+    </style>
+</head>
+<body class="star-bg min-h-screen flex flex-col transition-colors duration-300">
+
+    <!-- Header Navigation -->
+    <header class="no-print border-b border-slate-800 bg-space-950/80 backdrop-blur sticky top-0 z-50 px-4 py-3">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2 bg-indigo-600 rounded-lg text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.9 1.519-.9 1.819 0l1.857 5.57a1 1 0 00.95.69h5.908c.969 0 1.371 1.24.588 1.81l-4.78 3.47a1 1 0 00-.364 1.118l1.857 5.57c.3.9-.755 1.688-1.54 1.118l-4.78-3.47a1 1 0 00-1.178 0l-4.78 3.47c-.784.57-1.838-.218-1.539-1.118l1.857-5.57a1 1 0 00-.364-1.118L2.98 11.007c-.783-.57-.38-1.81.588-1.81h5.908a1 1 0 00.95-.69l1.857-5.57z" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-400 to-emerald-400">HKOAA 2026</h1>
+                    <p class="text-xs text-slate-400">Astronomy & Astrophysics Olympiad Masterclass</p>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap items-center gap-3">
+                <button onclick="switchMode('study')" id="btn-mode-study" class="px-4 py-1.5 rounded-full text-sm font-medium bg-indigo-600 text-white shadow-lg transition">
+                    Study Mode
+                </button>
+                <button onclick="switchMode('exam')" id="btn-mode-exam" class="px-4 py-1.5 rounded-full text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                    Mock Exam Mode
+                </button>
+                <button onclick="window.print()" class="p-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition" title="Print/Export Exam Paper">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-3a2 2 0 00-2-2H9a2 2 0 00-2 2v3a2 2 0 002 2zm0 0V9a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2H5" />
+                    </svg>
+                </button>
+                <button onclick="resetAll()" class="p-2 rounded-lg bg-red-950 text-red-200 hover:bg-red-900 transition" title="Reset Progress">
+                    Reset
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 grid grid-cols-1 lg:grid-cols-4 gap-6">
+        
+        <!-- Left Sidebar: Progress Tracker & Filters -->
+        <aside class="no-print lg:col-span-1 space-y-6">
+            <!-- Mode Stats Card -->
+            <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-xl backdrop-blur">
+                <h2 class="text-sm font-bold text-slate-300 tracking-wider uppercase mb-3">Overall Progress</h2>
+                <div class="relative pt-1">
+                    <div class="flex mb-2 items-center justify-between">
+                        <div>
+                            <span class="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-indigo-200 bg-indigo-900/50" id="badge-score-ratio">
+                                Complete: 0/100
+                            </span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-sm font-semibold text-indigo-400" id="progress-percent">
+                                0%
+                            </span>
+                        </div>
+                    </div>
+                    <div class="overflow-hidden h-2.5 text-xs flex rounded bg-slate-800">
+                        <div id="progress-bar-fill" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-gradient-to-r from-indigo-500 to-sky-500 transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mt-6">
+                    <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800/80 text-center">
+                        <p class="text-xs text-slate-400">Score</p>
+                        <p class="text-xl font-black text-emerald-400" id="stats-correct">0</p>
+                    </div>
+                    <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800/80 text-center">
+                        <p class="text-xs text-slate-400">Accuracy</p>
+                        <p class="text-xl font-black text-sky-400" id="stats-accuracy">0%</p>
+                    </div>
+                </div>
+
+                <div id="timer-box" class="hidden mt-6 bg-amber-950/20 border border-amber-900/50 p-4 rounded-xl text-center">
+                    <p class="text-xs text-amber-400 tracking-wider uppercase font-semibold mb-1">Time Remaining</p>
+                    <p class="text-3xl font-mono font-bold text-amber-500" id="exam-timer">120:00</p>
+                </div>
+            </div>
+
+            <!-- Category Filter Card -->
+            <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-xl backdrop-blur">
+                <h2 class="text-sm font-bold text-slate-300 tracking-wider uppercase mb-4">Syllabus Topics</h2>
+                <div class="space-y-2" id="topic-filters">
+                    <button onclick="filterCategory('all')" id="btn-cat-all" class="w-full text-left px-3 py-2 rounded-lg text-sm bg-indigo-900/40 text-indigo-300 font-medium transition flex justify-between items-center">
+                        <span>🌌 All Domains</span>
+                        <span class="bg-indigo-950 text-indigo-400 text-xs px-2 py-0.5 rounded-full" id="count-all">100</span>
+                    </button>
+                    <!-- JavaScript will dynamically fill remaining category filters with customized indicators -->
+                </div>
+            </div>
+
+            <!-- Saved Questions System -->
+            <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-xl backdrop-blur">
+                <div class="flex justify-between items-center mb-3">
+                    <h2 class="text-sm font-bold text-slate-300 tracking-wider uppercase">Bookmarks</h2>
+                    <span id="bookmark-count" class="bg-slate-800 text-slate-400 text-xs px-2 py-0.5 rounded-full">0</span>
+                </div>
+                <div id="bookmark-list" class="space-y-2 max-h-48 overflow-y-auto pr-1 text-xs text-slate-400">
+                    <p class="italic text-center py-4">No bookmarks added. Click the star icon on any question to review it later.</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Center Stage: Active Question Console -->
+        <section class="lg:col-span-3 space-y-6">
+            <!-- Filter Notification Header -->
+            <div class="no-print flex justify-between items-center bg-slate-900/40 px-4 py-3 border border-slate-800/80 rounded-xl text-xs text-slate-400">
+                <div>
+                    Current View: <span id="current-category-label" class="text-indigo-400 font-semibold">All Topics</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <label for="jump-select">Jump to:</label>
+                    <select id="jump-select" onchange="jumpToQuestion(this.value)" class="bg-slate-950 border border-slate-800 rounded px-2 py-1 text-slate-300 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                        <!-- Filled by JS -->
+                    </select>
+                </div>
+            </div>
+
+            <!-- Main Interactive Question Panel -->
+            <div id="question-arena" class="no-print bg-slate-900/90 border border-slate-800 rounded-3xl p-6 lg:p-8 shadow-2xl relative">
+                <!-- Top Panel -->
+                <div class="flex justify-between items-start gap-4 mb-6 border-b border-slate-800 pb-4">
+                    <div>
+                        <span class="text-xs font-semibold text-indigo-400 tracking-widest uppercase" id="q-category">Celestial Mechanics</span>
+                        <h3 class="text-2xl font-bold mt-1 text-slate-100" id="q-number-title">Question 1 of 100</h3>
+                    </div>
+                    <button onclick="toggleBookmarkCurrent()" id="btn-bookmark" class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 hover:text-amber-400 transition" title="Save Question">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.9 1.519-.9 1.819 0l1.857 5.57a1 1 0 00.95.69h5.908c.969 0 1.371 1.24.588 1.81l-4.78 3.47a1 1 0 00-.364 1.118l1.857 5.57c.3.9-.755 1.688-1.54 1.118l-4.78-3.47a1 1 0 00-1.178 0l-4.78 3.47c-.784.57-1.838-.218-1.539-1.118l1.857-5.57a1 1 0 00-.364-1.118L2.98 11.007c-.783-.57-.38-1.81.588-1.81h5.908a1 1 0 00.95-.69l1.857-5.57z" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Equation/Question Formulation -->
+                <div class="mb-8 text-lg font-medium text-slate-100 leading-relaxed whitespace-pre-line" id="q-text">
+                    <!-- Text loaded from database -->
+                </div>
+
+                <!-- Multiple Choice Grid Options -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="q-options-container">
+                    <!-- Options loaded by JS -->
+                </div>
+
+                <!-- Explanation / Interactive Feedback Console -->
+                <div id="explanation-box" class="hidden mt-8 p-6 rounded-2xl bg-indigo-950/40 border border-indigo-900/60 shadow-inner">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span id="explanation-badge" class="px-2.5 py-1 rounded text-xs font-bold uppercase">Correct</span>
+                        <h4 class="font-bold text-slate-200">Solution Analysis</h4>
+                    </div>
+                    <p id="explanation-text" class="text-sm text-slate-300 leading-relaxed whitespace-pre-line"></p>
+                </div>
+
+                <!-- Bottom Navigation Toolbar -->
+                <div class="flex justify-between items-center mt-10 pt-6 border-t border-slate-800">
+                    <button onclick="navigateQuestion(-1)" id="btn-prev" class="px-5 py-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 font-semibold text-sm transition flex items-center gap-2">
+                        ← Previous
+                    </button>
+                    <span class="text-sm text-slate-500 hidden md:inline">Use Arrow keys on your computer keyboard to navigate</span>
+                    <button onclick="navigateQuestion(1)" id="btn-next" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition flex items-center gap-2">
+                        Next Question →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Print Preview Container (Visible only when triggering print window) -->
+            <div id="print-sheet" class="hidden print:block space-y-8 bg-white text-black p-4">
+                <div class="border-b-2 border-black pb-4 text-center">
+                    <h1 class="text-3xl font-bold uppercase">HKOAA 2026 Masterclass Question Pool</h1>
+                    <p class="text-sm mt-1">Astronomy & Astrophysics Olympiad Practice Set (100 Questions)</p>
+                    <p class="text-xs text-slate-500 mt-2">Target Audience: Secondary 4 Physics Candidates</p>
+                </div>
+                <div id="print-questions-list" class="space-y-6"></div>
+                <div class="page-break"></div>
+                <div class="border-t-2 border-black pt-6">
+                    <h2 class="text-2xl font-bold uppercase mb-4">Official Answer Key</h2>
+                    <div id="print-answers-key" class="grid grid-cols-4 gap-4 text-sm font-mono"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Detailed Footer -->
+    <footer class="no-print border-t border-slate-800 bg-space-950 py-6 mt-12 text-center text-xs text-slate-500">
+        <p class="max-w-xl mx-auto px-4">
+            Designed for high school Physics students aiming for the Hong Kong Olympiad on Astronomy and Astrophysics (HKOAA). Runs completely locally. Built on core cosmological paradigms, observational systems, and astrophysics principles.
+        </p>
+    </footer>
+
+    <!-- Master Database Script (Containing exactly 100 high-fidelity questions) -->
+    <script>
+        const QUESTIONS_DATABASE = [
+            // CATEGORY 1: CELESTIAL MECHANICS & KEPLER'S LAWS (20 Questions)
+            {
+                id: 1,
+                category: "Celestial Mechanics",
+                question: "Kepler's Third Law states that the square of the orbital period (P) of a planet is proportional to the cube of the semi-major axis (a) of its orbit. If a newly discovered asteroid orbits the Sun at a distance of 4 AU, what is its approximate orbital period in Earth years?",
+                options: [
+                    "2 years",
+                    "4 years",
+                    "8 years",
+                    "16 years"
+                ],
+                answer: 2,
+                explanation: "Using Kepler's Third Law in solar system units: P² = a³.\nGiven a = 4 AU, we write:\nP² = 4³ = 64\nP = √64 = 8 years."
+            },
+            {
+                id: 2,
+                category: "Celestial Mechanics",
+                question: "Which of the following describes the point in an orbit where a planet is closest to the Sun, and how does its speed at this point compare to its speed elsewhere?",
+                options: [
+                    "Aphelion; it moves at its slowest speed",
+                    "Perihelion; it moves at its fastest speed",
+                    "Aphelion; it moves at its fastest speed",
+                    "Perihelion; it moves at its slowest speed"
+                ],
+                answer: 1,
+                explanation: "Perihelion is the closest approach. According to Kepler's Second Law (equal areas in equal times), a planet sweeps out orbit area fastest near the parent star, meaning speed is maximized at perihelion."
+            },
+            {
+                id: 3,
+                category: "Celestial Mechanics",
+                question: "If the distance between Earth and the Sun were doubled, what would happen to the gravitational force exerted by the Sun on Earth?",
+                options: [
+                    "It would be reduced to 1/2 of its original value",
+                    "It would be reduced to 1/4 of its original value",
+                    "It would double",
+                    "It would quadruple"
+                ],
+                answer: 1,
+                explanation: "Newton's Universal Law of Gravitation states that F = G * (m1 * m2) / r². Doubling the distance (r → 2r) scales the force by 1/(2)² = 1/4."
+            },
+            {
+                id: 4,
+                category: "Celestial Mechanics",
+                question: "An exoplanet orbits a star with twice the mass of our Sun. If the exoplanet is at a distance of 1 AU from its host star, how does its orbital period compare to Earth's orbital period?",
+                options: [
+                    "It is longer than Earth's period",
+                    "It is shorter than Earth's period",
+                    "It is exactly equal to Earth's period",
+                    "It cannot be determined without knowing the planet's mass"
+                ],
+                answer: 1,
+                explanation: "By Kepler's Third Law derived from Newtonian mechanics: P² = 4π²a³ / (GM). A larger star mass (M) in the denominator results in a smaller P² value, hence a shorter period."
+            },
+            {
+                id: 5,
+                category: "Celestial Mechanics",
+                question: "What is the orbital eccentricity (e) of a perfectly circular orbit?",
+                options: [
+                    "e = -1",
+                    "e = 0",
+                    "0 < e < 1",
+                    "e = 1"
+                ],
+                answer: 1,
+                explanation: "A circle has an eccentricity of exactly 0. Elliptical orbits have eccentricities between 0 and 1, parabolas have e = 1, and hyperbolic trajectories have e > 1."
+            },
+            {
+                id: 6,
+                category: "Celestial Mechanics",
+                question: "Two stars in a binary system orbit their common center of mass. Star A has three times the mass of Star B. Which statement correctly describes their orbits?",
+                options: [
+                    "Star A is three times further from the center of mass than Star B",
+                    "Star B is three times further from the center of mass than Star A",
+                    "Both stars orbit at the same distance from the center of mass",
+                    "Star A orbits while Star B remains completely stationary"
+                ],
+                answer: 1,
+                explanation: "By definition of the center of mass, mA * rA = mB * rB. Since Star A is three times heavier (mA = 3 mB), rB must be 3 times larger than rA for the products to balance."
+            },
+            {
+                id: 7,
+                category: "Celestial Mechanics",
+                question: "A space probe requires 'escape velocity' to break completely free from Earth's gravity. How does escape velocity (v_esc) scale with the mass (M) and radius (R) of a planet?",
+                options: [
+                    "v_esc is proportional to M/R",
+                    "v_esc is proportional to √(M/R)",
+                    "v_esc is proportional to M/R²",
+                    "v_esc is proportional to √(M/R²)"
+                ],
+                answer: 1,
+                explanation: "Escape velocity is calculated by equating kinetic energy to gravitational potential energy: 1/2 m v² = G M m / R, which simplifies to v_esc = √(2GM/R). Thus, v_esc is proportional to √(M/R)."
+            },
+            {
+                id: 8,
+                category: "Celestial Mechanics",
+                question: "A satellite is in a stable circular low Earth orbit. If it wants to move to a higher circular orbit, what must it do?",
+                options: [
+                    "Fire thrusters forward to slow down",
+                    "Fire thrusters backward to increase speed, initiating an elliptical transfer orbit",
+                    "Simply rotate its solar panels to catch more solar wind",
+                    "Keep mass the same but adjust its magnetic field"
+                ],
+                answer: 1,
+                explanation: "To climb to a higher orbit, a spacecraft must perform a Hohmann transfer burn, which requires firing engines forward (speeding up) to raise the apoapsis of its orbit."
+            },
+            {
+                id: 9,
+                category: "Celestial Mechanics",
+                question: "What is the principal cause of the precession of Earth's rotational axis?",
+                options: [
+                    "The solar wind dragging on Earth's magnetosphere",
+                    "Gravitational torques exerted by the Moon and Sun on Earth's equatorial bulge",
+                    "Convection currents in Earth's outer liquid core",
+                    "The collision of cosmic rays with the upper atmosphere"
+                ],
+                answer: 1,
+                explanation: "Because the Earth is an oblate spheroid (bulging at the equator), the gravitational pulls of the Moon and the Sun apply a torque that causes the spin axis to precess over a cycle of ~26,000 years."
+            },
+            {
+                id: 10,
+                category: "Celestial Mechanics",
+                question: "If a satellite's orbital radius around a planet is multiplied by 4, by what factor does its orbital speed change in order to remain in a circular orbit?",
+                options: [
+                    "It increases by a factor of 2",
+                    "It decreases by a factor of 2 (multiplied by 0.5)",
+                    "It decreases by a factor of 4",
+                    "It remains unchanged"
+                ],
+                answer: 1,
+                explanation: "For circular orbits, orbital speed v = √(GM/r). If r increases by 4, the speed becomes v' = √(GM/4r) = 0.5 * √(GM/r). Thus, speed is cut in half."
+            },
+            {
+                id: 11,
+                category: "Celestial Mechanics",
+                question: "Which of Lagrange points represents a dynamically stable position where an asteroid or telescope can sit permanently without drifting?",
+                options: [
+                    "L1 and L2",
+                    "L3 only",
+                    "L4 and L5",
+                    "All five Lagrange points are dynamically stable"
+                ],
+                answer: 2,
+                explanation: "Only L4 and L5 are stable 'gravitational wells' where objects can remain indefinitely. L1, L2, and L3 are unstable, requiring active station-keeping to stay in place."
+            },
+            {
+                id: 12,
+                category: "Celestial Mechanics",
+                question: "According to Virial Theorem for a stable, gravitationally bound system, how is the total kinetic energy (K) related to the total gravitational potential energy (U)?",
+                options: [
+                    "2K + U = 0",
+                    "K + 2U = 0",
+                    "K + U = 0",
+                    "K - U = 0"
+                ],
+                answer: 0,
+                explanation: "The Virial Theorem states that for stable self-gravitating systems, 2K + U = 0, meaning the average kinetic energy is half of the absolute value of the potential energy."
+            },
+            {
+                id: 13,
+                category: "Celestial Mechanics",
+                question: "What would happen to the length of the year if the Sun suddenly collapsed into a black hole of exactly the same mass?",
+                options: [
+                    "Earth would be sucked into the black hole within days",
+                    "The Earth's orbit and the length of the year would remain completely unchanged",
+                    "The year would become twice as long",
+                    "The year would become half as long"
+                ],
+                answer: 1,
+                explanation: "Since the mass of the Sun remains identical, the gravitational force at Earth's distance (1 AU) is unchanged. Earth's orbit remains exactly the same."
+            },
+            {
+                id: 14,
+                category: "Celestial Mechanics",
+                question: "Which coordinate on the celestial sphere is the astronomical equivalent of terrestrial longitude?",
+                options: [
+                    "Declination",
+                    "Right Ascension",
+                    "Altitude",
+                    "Azimuth"
+                ],
+                answer: 1,
+                explanation: "Right Ascension (RA) measures position eastwards along the celestial equator from the vernal equinox, serving as longitude. Declination (Dec) is equivalent to latitude."
+            },
+            {
+                id: 15,
+                category: "Celestial Mechanics",
+                question: "What is the declination of the celestial equator?",
+                options: [
+                    "0 degrees",
+                    "+23.5 degrees",
+                    "-23.5 degrees",
+                    "90 degrees"
+                ],
+                answer: 0,
+                explanation: "The celestial equator is the projection of the Earth's equator into space. Its declination is precisely 0 degrees."
+            },
+            {
+                id: 16,
+                category: "Celestial Mechanics",
+                question: "A star is observed at the zenith from the Earth's equator. What is its declination?",
+                options: [
+                    "0 degrees",
+                    "+45 degrees",
+                    "-45 degrees",
+                    "+90 degrees"
+                ],
+                answer: 0,
+                explanation: "At the equator, the zenith points directly at the celestial equator. Any star at the zenith must have a declination of 0 degrees."
+            },
+            {
+                id: 17,
+                category: "Celestial Mechanics",
+                question: "What is the angle between the ecliptic plane and the celestial equator?",
+                options: [
+                    "0 degrees",
+                    "23.5 degrees",
+                    "45 degrees",
+                    "90 degrees"
+                ],
+                answer: 1,
+                explanation: "The Earth's rotational axis is tilted by 23.5 degrees relative to its orbital plane. This produces an angle of 23.5 degrees between the celestial equator and the ecliptic."
+            },
+            {
+                id: 18,
+                category: "Celestial Mechanics",
+                question: "Which of the following describes the 'Synodic Month' of the Moon?",
+                options: [
+                    "The time it takes the Moon to complete a 360-degree orbit around Earth relative to stars",
+                    "The time between consecutive new moons (phases), which takes approximately 29.5 days",
+                    "The orbital period of the Moon relative to its distance to the Sun",
+                    "The period of precession of the lunar orbit"
+                ],
+                answer: 1,
+                explanation: "The Synodic month is the time required to complete a cycle of phases (e.g., new moon to new moon), lasting 29.5 days. The Sidereal month is the actual 360-degree orbit (27.3 days)."
+            },
+            {
+                id: 19,
+                category: "Celestial Mechanics",
+                question: "Why do we not experience solar and lunar eclipses every single month?",
+                options: [
+                    "The Moon's orbit is tilted by about 5 degrees relative to the ecliptic plane",
+                    "The Earth's orbit is highly elliptical",
+                    "The Moon rotates too slowly",
+                    "The Sun's gravity bends light around the Moon"
+                ],
+                answer: 0,
+                explanation: "Because the Moon's orbital plane is inclined by about 5° relative to Earth's orbital plane (the ecliptic), the Moon usually passes above or below the Sun/Earth shadow. Eclipses only happen when alignments occur at orbital nodes."
+            },
+            {
+                id: 20,
+                category: "Celestial Mechanics",
+                question: "At what location on Earth are all stars in the celestial sphere visible over the course of a single year?",
+                options: [
+                    "The North Pole",
+                    "The South Pole",
+                    "The Equator",
+                    "Greenwich, London"
+                ],
+                answer: 2,
+                explanation: "At the equator, the celestial horizon extends from the North celestial pole to the South celestial pole. As the Earth rotates and orbits, every star in both hemispheres eventually rises above the horizon."
+            },
+
+            // CATEGORY 2: STELLAR ASTROPHYSICS & MAGNITUDES (20 Questions)
+            {
+                id: 21,
+                category: "Stellar Astrophysics",
+                question: "The apparent magnitude (m) of Star A is +1.0, and Star B is +6.0. How many times brighter does Star A appear to an observer on Earth compared to Star B?",
+                options: [
+                    "5 times",
+                    "25 times",
+                    "100 times",
+                    "1000 times"
+                ],
+                answer: 2,
+                explanation: "A difference of 5 magnitudes corresponds to a brightness ratio of exactly 100. Since Star A has a lower magnitude (1.0 vs 6.0), it is 100 times brighter."
+            },
+            {
+                id: 22,
+                category: "Stellar Astrophysics",
+                question: "By definition, the absolute magnitude (M) of a star is equal to its apparent magnitude if the star were placed at a distance of:",
+                options: [
+                    "1 astronomical unit (AU)",
+                    "1 light-year",
+                    "10 parsecs",
+                    "100 light-years"
+                ],
+                answer: 2,
+                explanation: "Absolute magnitude is defined as the apparent magnitude of an object if it were located at a standard distance of 10 parsecs (approx. 32.6 light-years)."
+            },
+            {
+                id: 23,
+                category: "Stellar Astrophysics",
+                question: "According to Wien's Displacement Law, if the temperature of a star's surface doubles, what happens to the wavelength (λ_max) at which it emits its peak intensity?",
+                options: [
+                    "It doubles",
+                    "It remains the same",
+                    "It is halved",
+                    "It is reduced to 1/16 of its original value"
+                ],
+                answer: 2,
+                explanation: "Wien's Law states that λ_max * T = constant. If temperature (T) doubles, peak wavelength (λ_max) must be halved to keep the product constant."
+            },
+            {
+                id: 24,
+                category: "Stellar Astrophysics",
+                question: "According to the Stefan-Boltzmann Law, if two stars have the exact same radius, but Star X is twice as hot as Star Y (T_X = 2 T_Y), what is the ratio of their luminosities (L_X / L_Y)?",
+                options: [
+                    "2",
+                    "4",
+                    "8",
+                    "16"
+                ],
+                answer: 3,
+                explanation: "Luminosity is given by L = 4πR²σT⁴. If radius R is identical, L is proportional to T⁴. Double the temperature means (2)⁴ = 16 times more energy emitted per second."
+            },
+            {
+                id: 25,
+                category: "Stellar Astrophysics",
+                question: "What is the correct order of spectral classes of stars from hottest to coolest?",
+                options: [
+                    "O B A F G K M",
+                    "M K G F A B O",
+                    "A B F G K M O",
+                    "O A B F G K M"
+                ],
+                answer: 0,
+                explanation: "The standard Harvard spectral classification scheme sorted by temperature is O B A F G K M (Hottest to Coolest). A popular mnemonic is 'Oh Be A Fine Girl/Guy, Kiss Me'."
+            },
+            {
+                id: 26,
+                category: "Stellar Astrophysics",
+                question: "Our Sun is classified under which spectral type and luminosity class?",
+                options: [
+                    "O5V",
+                    "A0I",
+                    "G2V",
+                    "M8III"
+                ],
+                answer: 2,
+                explanation: "The Sun is a G2 star on the Main Sequence, designated by the Roman numeral V. Thus, its classification is G2V."
+            },
+            {
+                id: 27,
+                category: "Stellar Astrophysics",
+                question: "Which physical property primarily determines the position of a star on the Main Sequence of the Hertzsprung-Russell (H-R) diagram?",
+                options: [
+                    "Its chemical composition",
+                    "Its mass",
+                    "Its age",
+                    "Its magnetic field strength"
+                ],
+                answer: 1,
+                explanation: "Mass is the fundamental driver of stellar properties on the Main Sequence. High-mass stars are hot and luminous (top left), while low-mass stars are cool and dim (bottom right)."
+            },
+            {
+                id: 28,
+                category: "Stellar Astrophysics",
+                question: "If a star has a parallax angle of 0.1 arcseconds when measured from Earth, how far away is it?",
+                options: [
+                    "0.1 parsecs",
+                    "1 parsec",
+                    "10 parsecs",
+                    "100 parsecs"
+                ],
+                answer: 2,
+                explanation: "The formula for distance in parsecs is d = 1 / p, where p is the parallax in arcseconds. Thus, d = 1 / 0.1 = 10 parsecs."
+            },
+            {
+                id: 29,
+                category: "Stellar Astrophysics",
+                question: "What is the primary thermonuclear fusion process that powers Main Sequence stars like our Sun?",
+                options: [
+                    "Triple-alpha process (helium to carbon)",
+                    "Proton-proton chain (hydrogen to helium)",
+                    "C-N-O cycle",
+                    "Carbon burning"
+                ],
+                answer: 1,
+                explanation: "Low-mass main-sequence stars like the Sun fuse hydrogen into helium primarily via the proton-proton (p-p) chain. High-mass stars rely more on the CNO cycle."
+            },
+            {
+                id: 30,
+                category: "Stellar Astrophysics",
+                question: "What is the physical significance of the Eddington Limit for a star?",
+                options: [
+                    "The maximum temperature a star can reach before turning into a supernova",
+                    "The maximum luminosity a star can achieve where outward radiation force balances inward gravity",
+                    "The minimum mass required to initiate hydrogen fusion",
+                    "The boundary where convection stops and radiation dominates"
+                ],
+                answer: 1,
+                explanation: "The Eddington limit is the point at which the outward force of radiation pressure matches the inward pull of gravity. Exceeding this limit causes stellar winds to blow away outer layers."
+            },
+            {
+                id: 31,
+                category: "Stellar Astrophysics",
+                question: "What stellar structures are held up by 'electron degeneracy pressure'?",
+                options: [
+                    "Main-sequence stars",
+                    "Red Giants",
+                    "White Dwarfs",
+                    "Neutron Stars"
+                ],
+                answer: 2,
+                explanation: "White Dwarfs no longer have nuclear fusion and are supported against gravity by electron degeneracy pressure, a quantum mechanical effect arising from the Pauli Exclusion Principle."
+            },
+            {
+                id: 32,
+                category: "Stellar Astrophysics",
+                question: "What is the Chandrasekhar limit?",
+                options: [
+                    "The minimum mass for a star to become a black hole",
+                    "The maximum mass of a stable white dwarf (~1.4 solar masses)",
+                    "The boundary of a black hole from which nothing escapes",
+                    "The speed limit of solar wind particles"
+                ],
+                answer: 1,
+                explanation: "The Chandrasekhar limit (~1.4 M_solar) is the maximum mass that can be supported by electron degeneracy pressure in a white dwarf. Exceeding this triggers collapse or a Type Ia Supernova."
+            },
+            {
+                id: 33,
+                category: "Stellar Astrophysics",
+                question: "A star is 100 parsecs away. If its absolute magnitude is +3.0, what is its apparent magnitude?",
+                options: [
+                    "-2.0",
+                    "+3.0",
+                    "+8.0",
+                    "+13.0"
+                ],
+                answer: 2,
+                explanation: "Using the distance modulus formula: m - M = 5 log10(d) - 5.\nGiven d = 100 parsecs and M = 3.0:\nm - 3 = 5 log10(100) - 5\nm - 3 = 5(2) - 5 = 5\nm = 8.0."
+            },
+            {
+                id: 34,
+                category: "Stellar Astrophysics",
+                question: "Which stars are characterized by high temperature but very low luminosity?",
+                options: [
+                    "Red Giants",
+                    "White Dwarfs",
+                    "Blue Supergiants",
+                    "Red Dwarfs"
+                ],
+                answer: 1,
+                explanation: "White Dwarfs are hot (remnants of stellar cores) but extremely small, which gives them low surface area and very low total luminosity."
+            },
+            {
+                id: 35,
+                category: "Stellar Astrophysics",
+                question: "Which of the following elements is the heaviest that can be produced by thermonuclear fusion in the core of a massive star before it goes supernova?",
+                options: [
+                    "Carbon",
+                    "Oxygen",
+                    "Silicon",
+                    "Iron"
+                ],
+                answer: 3,
+                explanation: "Iron-56 has the highest binding energy per nucleon. Fusing iron consumes energy rather than releasing it, meaning massive stellar cores collapse once they develop iron cores."
+            },
+            {
+                id: 36,
+                category: "Stellar Astrophysics",
+                question: "What causes the dark absorption lines observed in a stellar spectrum?",
+                options: [
+                    "The blackbody core absorbs all wavelengths of light",
+                    "Gas in the cooler outer atmosphere of the star absorbs specific wavelengths",
+                    "Interstellar dust blocks high frequency emissions",
+                    "The Earth's atmosphere filters out chemical signatures"
+                ],
+                answer: 1,
+                explanation: "Light emitted from the hot dense interior of a star passes through the cooler stellar atmosphere, where atoms absorb specific wavelengths corresponding to their electron transitions."
+            },
+            {
+                id: 37,
+                category: "Stellar Astrophysics",
+                question: "If a star is moving towards Earth, what happens to the spectral lines of the star?",
+                options: [
+                    "They do not shift at all",
+                    "They shift towards longer wavelengths (redshift)",
+                    "They shift towards shorter wavelengths (blueshift)",
+                    "They broaden uniformly"
+                ],
+                answer: 2,
+                explanation: "According to the Doppler Effect, objects moving towards the observer have their waves compressed, shifting the observed light to shorter wavelengths (blueshift)."
+            },
+            {
+                id: 38,
+                category: "Stellar Astrophysics",
+                question: "Which of the following classes of variable stars is critically used as a standard candle to measure astronomical distances across galaxies?",
+                options: [
+                    "T Tauri variables",
+                    "Cepheid variables",
+                    "Cataclysmic variables",
+                    "Flare stars"
+                ],
+                answer: 1,
+                explanation: "Cepheid variables exhibit a tight period-luminosity relation. By measuring their pulsation period, astronomers can calculate their absolute magnitude and find their distance."
+            },
+            {
+                id: 39,
+                category: "Stellar Astrophysics",
+                question: "What does the 'B-V color index' of a star measure?",
+                options: [
+                    "Its chemical composition",
+                    "Its magnetic field orientation",
+                    "Its surface temperature",
+                    "Its rotation speed"
+                ],
+                answer: 2,
+                explanation: "Color index (B-V) compares the brightness of a star in blue (B) and yellow/visual (V) filters, serving as a proxy for the star's surface temperature."
+            },
+            {
+                id: 40,
+                category: "Stellar Astrophysics",
+                question: "What is the Schwarzschild radius of a black hole with a mass of 3 solar masses (M_sun ≈ 2 x 10^30 kg)? (Use G = 6.67 x 10^-11 m^3 kg^-1 s^-2 and c = 3 x 10^8 m/s)",
+                options: [
+                    "3 km",
+                    "9 km",
+                    "27 km",
+                    "90 km"
+                ],
+                answer: 1,
+                explanation: "The Schwarzschild radius is given by R_s = 2GM/c². A useful approximation is R_s ≈ 3 km per solar mass. For 3 solar masses, R_s ≈ 9 km."
+            },
+
+            // CATEGORY 3: OBSERVATIONAL ASTRONOMY & TELESCOPES (20 Questions)
+            {
+                id: 41,
+                category: "Observational Astronomy",
+                question: "How does the light-gathering power of a telescope with a 20-inch primary mirror compare to that of a telescope with a 5-inch primary mirror?",
+                options: [
+                    "It is 4 times greater",
+                    "It is 8 times greater",
+                    "It is 16 times greater",
+                    "It is 64 times greater"
+                ],
+                answer: 2,
+                explanation: "Light-gathering power is proportional to the area of the primary aperture (diameter squared, D²). Ratio = (20/5)² = 4² = 16 times greater."
+            },
+            {
+                id: 42,
+                category: "Observational Astronomy",
+                question: "An astronomical refracting telescope has an objective lens with a focal length of 1000 mm and an eyepiece with a focal length of 10 mm. What is its angular magnification?",
+                options: [
+                    "10x",
+                    "100x",
+                    "1000x",
+                    "10000x"
+                ],
+                answer: 1,
+                explanation: "Magnification is calculated as M = f_objective / f_eyepiece. Thus, M = 1000 / 10 = 100x."
+            },
+            {
+                id: 43,
+                category: "Observational Astronomy",
+                question: "Which of the following optical aberrations only affects refracting telescopes and not reflecting ones?",
+                options: [
+                    "Spherical aberration",
+                    "Coma",
+                    "Chromatical aberration",
+                    "Astigmatism"
+                ],
+                answer: 2,
+                explanation: "Chromatic aberration occurs because glass lenses refract different wavelengths (colors) of light by slightly different amounts. Mirrors reflect all wavelengths equally, making reflectors immune."
+            },
+            {
+                id: 44,
+                category: "Observational Astronomy",
+                question: "What is the primary advantage of placing an astronomical observatory in space rather than on the ground?",
+                options: [
+                    "Space telescopes are physically closer to stars",
+                    "Space telescopes avoid the blurring and absorption effects of Earth's atmosphere",
+                    "Space telescopes do not suffer from thermal expansion",
+                    "Space telescopes are immune to cosmic ray impacts"
+                ],
+                answer: 1,
+                explanation: "The atmosphere blocks many wavelengths (UV, X-ray, Gamma, parts of Infrared) and scatters visible light (causing twinkling, known as astronomical 'seeing'). Space observatories bypass this entirely."
+            },
+            {
+                id: 45,
+                category: "Observational Astronomy",
+                question: "According to Rayleigh's Criterion, how does the angular resolution limit (smallest resolvable angle θ) of a telescope change with wavelength (λ) and aperture diameter (D)?",
+                options: [
+                    "θ is proportional to λ/D",
+                    "θ is proportional to D/λ",
+                    "θ is proportional to λD",
+                    "θ is proportional to 1/(λD)"
+                ],
+                answer: 0,
+                explanation: "Rayleigh's Criterion is θ ≈ 1.22 * λ / D. A smaller θ (better resolution) is achieved with shorter wavelengths (λ) and larger telescope diameters (D)."
+            },
+            {
+                id: 46,
+                category: "Observational Astronomy",
+                question: "Which mount type is designed to rotate on one axis parallel to Earth's rotational axis to track stars easily with a single motor?",
+                options: [
+                    "Alt-Azimuth mount",
+                    "Equatorial mount",
+                    "Dobsonian mount",
+                    "Gimbal mount"
+                ],
+                answer: 1,
+                explanation: "An Equatorial mount has one polar axis aligned parallel to Earth's rotation axis. Rotating this axis at the sidereal rate compensates for Earth's rotation, keeping stars centered."
+            },
+            {
+                id: 47,
+                category: "Observational Astronomy",
+                question: "What does the astronomical term 'Seeing' refer to?",
+                options: [
+                    "The maximum distance a telescope can view",
+                    "The degradation of the image quality due to atmospheric turbulence",
+                    "The amount of light pollution in the sky",
+                    "The optical magnifying power of the telescope eyepiece"
+                ],
+                answer: 1,
+                explanation: "Astronomical 'seeing' describes the blurring and twinkling of celestial objects caused by turbulent air layers in Earth's atmosphere."
+            },
+            {
+                id: 48,
+                category: "Observational Astronomy",
+                question: "What is the function of 'Adaptive Optics' on modern ground-based telescopes?",
+                options: [
+                    "To change the magnification of the telescope instantly",
+                    "To compensate for atmospheric turbulence in real-time by rapidly deforming a flexible mirror",
+                    "To prevent the telescope structure from expanding or contracting with temperature",
+                    "To automatically steer the telescope away from light pollution"
+                ],
+                answer: 1,
+                explanation: "Adaptive optics systems measure atmospheric distortion using a guide star and adjust a deformable mirror hundreds of times per second to restore sharp astronomical images."
+            },
+            {
+                id: 49,
+                category: "Observational Astronomy",
+                question: "Why do radio telescopes need to be much larger in diameter than optical telescopes to achieve comparable angular resolution?",
+                options: [
+                    "Radio waves have much longer wavelengths than visible light",
+                    "Radio waves travel slower than visible light",
+                    "Radio stars are physically much larger",
+                    "Radio signals are easily absorbed by clouds"
+                ],
+                answer: 0,
+                explanation: "Since θ ≈ 1.22 * λ / D, the extremely long wavelength (λ) of radio waves compared to visible light requires a massive diameter (D) to keep the angular resolution (θ) small."
+            },
+            {
+                id: 50,
+                category: "Observational Astronomy",
+                question: "Which coordinate system is local to the observer and changes as the Earth rotates?",
+                options: [
+                    "Equatorial coordinate system (RA/Dec)",
+                    "Horizontal coordinate system (Altitude/Azimuth)",
+                    "Ecliptic coordinate system",
+                    "Galactic coordinate system"
+                ],
+                answer: 1,
+                explanation: "Altitude (angle above horizon) and Azimuth (compass direction) depend entirely on the observer's specific physical location on Earth and the current time."
+            },
+            {
+                id: 51,
+                category: "Observational Astronomy",
+                question: "What is the angular size of the Moon or Sun as seen from Earth?",
+                options: [
+                    "0.5 arcseconds",
+                    "0.5 arcminutes",
+                    "0.5 degrees",
+                    "5 degrees"
+                ],
+                answer: 2,
+                explanation: "Both the Sun and Moon span an angular diameter of approximately 30 arcminutes, which is equivalent to 0.5 degrees on the sky."
+            },
+            {
+                id: 52,
+                category: "Observational Astronomy",
+                question: "If a star rises at 8:00 PM tonight, at approximately what time will it rise tomorrow night?",
+                options: [
+                    "8:00 PM",
+                    "8:04 PM",
+                    "7:56 PM",
+                    "9:00 PM"
+                ],
+                answer: 2,
+                explanation: "Due to Earth's orbit around the Sun, a sidereal day (rotation relative to stars) is 4 minutes shorter than a solar day (24 hours). Therefore, stars rise about 4 minutes earlier each day."
+            },
+            {
+                id: 53,
+                category: "Observational Astronomy",
+                question: "Which of the following spectral bands is completely blocked by Earth's atmosphere, requiring space-based telescopes to observe?",
+                options: [
+                    "Radio waves",
+                    "X-rays",
+                    "Near-Infrared",
+                    "Visible Light"
+                ],
+                answer: 1,
+                explanation: "Earth's atmosphere absorbs X-rays and Gamma rays completely, protecting life on the ground but making space-based satellites necessary for high-energy astrophysics."
+            },
+            {
+                id: 54,
+                category: "Observational Astronomy",
+                question: "How many arcseconds are there in a single degree?",
+                options: [
+                    "60",
+                    "360",
+                    "3600",
+                    "86400"
+                ],
+                answer: 2,
+                explanation: "One degree contains 60 arcminutes, and each arcminute contains 60 arcseconds. Thus, 1 degree = 60 * 60 = 3600 arcseconds."
+            },
+            {
+                id: 55,
+                category: "Observational Astronomy",
+                question: "What is the primary optical component of a Newtonian telescope?",
+                options: [
+                    "A large convex glass lens",
+                    "A concave primary mirror",
+                    "A corrector plate lens",
+                    "A prism"
+                ],
+                answer: 1,
+                explanation: "Newtonian telescopes are reflecting telescopes that use a concave parabolic primary mirror to gather and focus incoming light."
+            },
+            {
+                id: 56,
+                category: "Observational Astronomy",
+                question: "What is 'Light Pollution' and what type of sky glow is caused by artificial lights pointing upwards?",
+                options: [
+                    "Airglow",
+                    "Zodiacal light",
+                    "Skyglow",
+                    "Aurora"
+                ],
+                answer: 2,
+                explanation: "Skyglow is the bright halo over populated areas caused by upward-directed artificial light reflecting off particles in the atmosphere."
+            },
+            {
+                id: 57,
+                category: "Observational Astronomy",
+                question: "In telescope design, what does the 'F-number' (or focal ratio) represent?",
+                options: [
+                    "Focal length divided by the aperture diameter",
+                    "Aperture diameter divided by focal length",
+                    "Eye relief distance",
+                    "The number of lenses in the optical path"
+                ],
+                answer: 0,
+                explanation: "Focal ratio (N) is calculated as N = f / D, where f is the focal length and D is the aperture diameter."
+            },
+            {
+                id: 58,
+                category: "Observational Astronomy",
+                question: "An observer at 40 degrees North latitude looks at the sky. What is the altitude of the North Celestial Pole (Polaris) above their northern horizon?",
+                options: [
+                    "23.5 degrees",
+                    "40 degrees",
+                    "50 degrees",
+                    "90 degrees"
+                ],
+                answer: 1,
+                explanation: "The altitude of the celestial pole is exactly equal to the observer's geographic latitude. Thus, at 40°N latitude, the North Celestial Pole is 40° above the horizon."
+            },
+            {
+                id: 59,
+                category: "Observational Astronomy",
+                question: "What is 'Barycentric Dynamical Time' or Julian Date used for in astronomy?",
+                options: [
+                    "Measuring the precise distance of objects",
+                    "Providing a continuous, standardized count of days since a historical epoch to avoid messy calendars",
+                    "Estimating the temperature of stars",
+                    "Calculating the rotation speed of planets"
+                ],
+                answer: 1,
+                explanation: "The Julian Date (JD) is a continuous system that counts days elapsed since January 1, 4713 BC, simplifying calculations of variable stars and orbits."
+            },
+            {
+                id: 60,
+                category: "Observational Astronomy",
+                question: "Which of the following filters is most suitable for safely observing the Sun's chromosphere and prominences?",
+                options: [
+                    "Oxygen-III filter",
+                    "Hydrogen-Alpha (H-alpha) filter",
+                    "Broadband light pollution filter",
+                    "UHC filter"
+                ],
+                answer: 1,
+                explanation: "An H-alpha filter isolates the red emission line of hydrogen (656.3 nm), allowing high-contrast observations of solar prominences and flares on the sun's surface."
+            },
+
+            // CATEGORY 4: STELLAR EVOLUTION & GALAXIES (20 Questions)
+            {
+                id: 61,
+                category: "Stellar Evolution",
+                question: "Which celestial object represents the initial birthplace of new stars?",
+                options: [
+                    "Planetary Nebula",
+                    "Giant Molecular Cloud (H II Region)",
+                    "Supernova Remnant",
+                    "White Dwarf"
+                ],
+                answer: 1,
+                explanation: "Stars form in cold, dense Giant Molecular Clouds composed primarily of molecular hydrogen."
+            },
+            {
+                id: 62,
+                category: "Stellar Evolution",
+                question: "What is the Jeans Mass?",
+                options: [
+                    "The maximum mass of a stable white dwarf",
+                    "The minimum mass a gas cloud must have to overcome internal thermal pressure and collapse to form a star",
+                    "The mass of the central black hole in a galaxy",
+                    "The total mass of the asteroid belt"
+                ],
+                answer: 1,
+                explanation: "The Jeans Mass is the critical mass above which the gravitational pull inside a gas cloud exceeds its internal outward thermal pressure, triggering collapse."
+            },
+            {
+                id: 63,
+                category: "Stellar Evolution",
+                question: "What is the ultimate fate of low-mass stars like our Sun once they deplete their core helium reserves?",
+                options: [
+                    "They will collapse directly into a black hole",
+                    "They will explode as a core-collapse Type II supernova",
+                    "They will shed their outer layers as a planetary nebula and leave behind a white dwarf",
+                    "They will turn into neutron stars"
+                ],
+                answer: 2,
+                explanation: "Stars with masses < 8 solar masses cannot fuse carbon. They eject their outer envelopes as planetary nebulae and leave a cooling carbon-oxygen white dwarf core."
+            },
+            {
+                id: 64,
+                category: "Stellar Evolution",
+                question: "What triggers a Type Ia Supernova?",
+                options: [
+                    "The core collapse of a single, massive supergiant star",
+                    "A white dwarf in a binary system accreting matter from a companion until it exceeds the Chandrasekhar limit",
+                    "A helium flash in a red giant",
+                    "The collision of two supermassive black holes"
+                ],
+                answer: 1,
+                explanation: "A Type Ia supernova is triggered when a carbon-oxygen white dwarf accretes mass from a companion star and exceeds the Chandrasekhar limit (~1.4 M_solar), sparking runaway fusion."
+            },
+            {
+                id: 65,
+                category: "Stellar Evolution",
+                question: "What compact object is held up by 'neutron degeneracy pressure'?",
+                options: [
+                    "White Dwarf",
+                    "Neutron Star",
+                    "Black Hole",
+                    "Brown Dwarf"
+                ],
+                answer: 1,
+                explanation: "Neutron stars are dense remnants of core-collapse supernovae, supported against gravitational collapse by neutron degeneracy pressure."
+            },
+            {
+                id: 66,
+                category: "Stellar Evolution",
+                question: "What is the Tolman-Oppenheimer-Volkoff (TOV) limit?",
+                options: [
+                    "The boundary for escape velocity to exceed the speed of light",
+                    "The maximum mass limit for a stable neutron star (approx. 2 to 3 solar masses)",
+                    "The minimum temperature to begin helium fusion",
+                    "The speed limit of galactic rotation"
+                ],
+                answer: 1,
+                explanation: "The TOV limit sets the upper limit on the mass of a neutron star. Beyond this mass, neutron degeneracy pressure fails, and the star collapses into a black hole."
+            },
+            {
+                id: 67,
+                category: "Stellar Evolution",
+                question: "Which of the following is the best classification for our home galaxy, the Milky Way?",
+                options: [
+                    "Elliptical Galaxy",
+                    "Irregular Galaxy",
+                    "Barred Spiral Galaxy",
+                    "Lenticular Galaxy"
+                ],
+                answer: 2,
+                explanation: "The Milky Way is classified as a barred spiral galaxy (specifically SBc or SBb on the Hubble sequence)."
+            },
+            {
+                id: 68,
+                category: "Stellar Evolution",
+                question: "Where in the Milky Way are the oldest stars (Population II stars) primarily found?",
+                options: [
+                    "Within the spiral arms of the disk",
+                    "In the central galactic bar only",
+                    "In the spherical galactic halo and globular clusters",
+                    "In the molecular cloud nurseries"
+                ],
+                answer: 2,
+                explanation: "Older, metal-poor Population II stars reside in the galactic halo and globular clusters. Younger, metal-rich Population I stars reside in the dusty, active spiral disk."
+            },
+            {
+                id: 69,
+                category: "Stellar Evolution",
+                question: "What is the nature of the object Sagittarius A* located at the center of the Milky Way?",
+                options: [
+                    "A massive star cluster",
+                    "A supermassive black hole with a mass of about 4 million Suns",
+                    "A giant planetary nebula",
+                    "A hyper-active pulsar"
+                ],
+                answer: 1,
+                explanation: "Sagittarius A* (Sgr A*) is a supermassive black hole located in the core of our galaxy, verified by tracking the fast orbits of nearby stars (S-stars)."
+            },
+            {
+                id: 70,
+                category: "Stellar Evolution",
+                question: "What does the Tully-Fisher relation correlate to help measure distances to spiral galaxies?",
+                options: [
+                    "The luminosity of a spiral galaxy and its rotational velocity (line width)",
+                    "The size of a galaxy and its distance from the Milky Way",
+                    "The color of a galaxy and its age",
+                    "The rate of star formation and the black hole mass"
+                ],
+                answer: 0,
+                explanation: "The Tully-Fisher relation connects a spiral galaxy's total luminosity to its rotational speed (measured via spectral line broadening). This yields the absolute magnitude for distance calculations."
+            },
+            {
+                id: 71,
+                category: "Stellar Evolution",
+                question: "Which stellar population is rich in heavy elements (metals) and is found in the spiral arms of the Milky Way?",
+                options: [
+                    "Population I",
+                    "Population II",
+                    "Population III",
+                    "Population IV"
+                ],
+                answer: 0,
+                explanation: "Population I stars are younger, metal-rich stars formed from recycled gas containing heavy elements from previous stellar generations."
+            },
+            {
+                id: 72,
+                category: "Stellar Evolution",
+                question: "What are 'Population III' stars?",
+                options: [
+                    "Stars that exist outside of galaxies",
+                    "The first generation of stars composed purely of primordial hydrogen and helium",
+                    "Highly evolved stars containing high levels of iron",
+                    "Failed stars also known as brown dwarfs"
+                ],
+                answer: 1,
+                explanation: "Population III stars are hypothetical, extremely massive, metal-free stars that formed in the early Universe from pristine Big Bang nucleosynthesis gas."
+            },
+            {
+                id: 73,
+                category: "Stellar Evolution",
+                question: "What is a 'Pulsar'?",
+                options: [
+                    "A pulsating variable supergiant star",
+                    "A highly magnetized, rapidly rotating neutron star that emits beams of electromagnetic radiation",
+                    "A black hole that is feeding on a companion star",
+                    "A planet with highly unstable orbital speed"
+                ],
+                answer: 1,
+                explanation: "Pulsars are rotating neutron stars whose magnetic axis is misaligned with their rotational axis, sweeping beams of radiation past Earth like a cosmic lighthouse."
+            },
+            {
+                id: 74,
+                category: "Stellar Evolution",
+                question: "What prevents a 'Brown Dwarf' from initiating core hydrogen fusion?",
+                options: [
+                    "Its mass is too small (below ~0.08 solar masses or 80 Jupiter masses)",
+                    "It has too much helium in its core",
+                    "Its magnetic field is too strong",
+                    "It rotates too fast"
+                ],
+                answer: 0,
+                explanation: "Brown dwarfs are 'failed stars' whose mass is below the limit (~0.075 to 0.08 M_solar) needed to reach core temperatures high enough for stable hydrogen-1 fusion."
+            },
+            {
+                id: 75,
+                category: "Stellar Evolution",
+                question: "Which of the following galaxies is our nearest large spiral neighbor, currently on a collision course with the Milky Way?",
+                options: [
+                    "Large Magellanic Cloud",
+                    "Triangulum Galaxy (M33)",
+                    "Andromeda Galaxy (M31)",
+                    "Sombrero Galaxy"
+                ],
+                answer: 2,
+                explanation: "The Andromeda Galaxy (M31) is the nearest massive spiral galaxy, located 2.5 million light-years away, and will merge with the Milky Way in ~4.5 billion years."
+            },
+            {
+                id: 76,
+                category: "Stellar Evolution",
+                question: "What is the main source of energy for an Active Galactic Nucleus (AGN) or Quasar?",
+                options: [
+                    "A hyper-active starburst region in the galaxy core",
+                    "Gravitational potential energy released by matter falling into a supermassive black hole through an accretion disk",
+                    "The annihilation of dark matter",
+                    "Simultaneous Type II supernovae explosions"
+                ],
+                answer: 1,
+                explanation: "Quasars are powered by supermassive black holes feeding on gas. As infalling matter spirals through the accretion disk, friction heats it to millions of degrees, releasing immense radiation."
+            },
+            {
+                id: 77,
+                category: "Stellar Evolution",
+                question: "What type of galaxy has a smooth, featureless light profile, contains very little gas or dust, and is dominated by old stars?",
+                options: [
+                    "Spiral Galaxy",
+                    "Elliptical Galaxy",
+                    "Barred Spiral Galaxy",
+                    "Irregular Galaxy"
+                ],
+                answer: 1,
+                explanation: "Elliptical galaxies have very little interstellar medium to form new stars and are populated mostly by older, yellow-red stars."
+            },
+            {
+                id: 78,
+                category: "Stellar Evolution",
+                question: "In stellar nucleosynthesis, the 's-process' and 'r-process' are pathways to create elements heavier than iron. What does the 's' stand for?",
+                options: [
+                    "Supernova",
+                    "Slow neutron capture",
+                    "Silicon burning",
+                    "Stable equilibrium"
+                ],
+                answer: 1,
+                explanation: "The 's-process' stands for 'slow' neutron capture, where unstable nuclei have time to beta-decay before capturing another neutron. The 'r-process' stands for 'rapid' capture."
+            },
+            {
+                id: 79,
+                category: "Stellar Evolution",
+                question: "What is the typical diameter of the disk of the Milky Way galaxy?",
+                options: [
+                    "1,000 light-years",
+                    "10,000 light-years",
+                    "100,000 light-years",
+                    "1,000,000 light-years"
+                ],
+                answer: 2,
+                explanation: "The Milky Way's stellar disk spans roughly 100,000 to 120,000 light-years in diameter."
+            },
+            {
+                id: 80,
+                category: "Stellar Evolution",
+                question: "What is the name of the spherical cloud of icy planetesimals proposed to exist at the outermost edge of our Solar System, serving as the source of long-period comets?",
+                options: [
+                    "Asteroid Belt",
+                    "Kuiper Belt",
+                    "Oort Cloud",
+                    "Hills Cloud"
+                ],
+                answer: 2,
+                explanation: "The Oort Cloud is a massive, spherical shell of icy bodies surrounding the Solar System at distances up to 100,000 AU."
+            },
+
+            // CATEGORY 5: COSMOLOGY & MODERN ASTROPHYSICS (20 Questions)
+            {
+                id: 81,
+                category: "Cosmology",
+                question: "According to Hubble's Law, if a galaxy is twice as far away from us as another galaxy, how does its recession speed compare?",
+                options: [
+                    "It is the same",
+                    "It is twice as fast",
+                    "It is half as fast",
+                    "It is four times as fast"
+                ],
+                answer: 1,
+                explanation: "Hubble's Law is v = H0 * d. Recession velocity (v) is directly proportional to distance (d). Double distance means double the speed."
+            },
+            {
+                id: 82,
+                category: "Cosmology",
+                question: "What is the Cosmic Microwave Background (CMB)?",
+                options: [
+                    "Radio signals emitted by distant active galactic nuclei",
+                    "Thermal radiation left over from the early 'recombination' epoch of the Big Bang",
+                    "Noise produced by stars in our local galactic cluster",
+                    "Radiation emitted by interstellar dust clouds"
+                ],
+                answer: 1,
+                explanation: "The CMB is redshifted thermal radiation from 380,000 years after the Big Bang, when the Universe cooled enough for protons and electrons to combine into neutral hydrogen."
+            },
+            {
+                id: 83,
+                category: "Cosmology",
+                question: "What temperature does the Cosmic Microwave Background blackbody spectrum peak at today?",
+                options: [
+                    "2.7 Kelvin",
+                    "27 Kelvin",
+                    "270 Kelvin",
+                    "3000 Kelvin"
+                ],
+                answer: 0,
+                explanation: "Due to cosmological expansion, the primordial light from the early universe has been redshifted into microwave wavelengths, matching a blackbody temperature of 2.73 Kelvin today."
+            },
+            {
+                id: 84,
+                category: "Cosmology",
+                question: "Which observation first provided strong evidence for the existence of 'Dark Matter' in galaxies?",
+                options: [
+                    "The cosmic expansion accelerating over time",
+                    "Flat rotation curves of spiral galaxies showing stars at the outer edge move unexpectedly fast",
+                    "The gravitational lensing of solar flares",
+                    "The decay rate of heavy isotopes in old stars"
+                ],
+                answer: 1,
+                explanation: "Vera Rubin observed that stars at the outer edges of spiral galaxies orbit at nearly the same speed as stars near the center, indicating a massive, invisible halo of dark matter."
+            },
+            {
+                id: 85,
+                category: "Cosmology",
+                question: "What is 'Dark Energy' proposed to explain?",
+                options: [
+                    "The missing mass inside galaxies",
+                    "The accelerating expansion rate of the Universe",
+                    "The structure of supermassive black holes",
+                    "The high temperature of galaxy clusters"
+                ],
+                answer: 1,
+                explanation: "Dark Energy is a hypothetical form of energy that permeates all space, acting as a repulsive force that drives the accelerating expansion of the Universe."
+            },
+            {
+                id: 86,
+                category: "Cosmology",
+                question: "What approximate percentages represent the current inventory of the Universe's total mass-energy content (Normal Matter, Dark Matter, Dark Energy)?",
+                options: [
+                    "95% Normal, 5% Dark Matter, 0% Dark Energy",
+                    "50% Normal, 25% Dark Matter, 25% Dark Energy",
+                    "5% Normal, 27% Dark Matter, 68% Dark Energy",
+                    "20% Normal, 80% Dark Matter, 0% Dark Energy"
+                ],
+                answer: 2,
+                explanation: "Observations (such as Planck satellite data) indicate the Universe is ~68.3% Dark Energy, ~26.8% Dark Matter, and only ~4.9% normal baryonic matter."
+            },
+            {
+                id: 87,
+                category: "Cosmology",
+                question: "What does the cosmological 'Redshift (z)' measure?",
+                options: [
+                    "The physical speed of a galaxy moving through space",
+                    "The stretching of light wavelengths due to the expansion of space itself",
+                    "The absorption of light by cosmic dust",
+                    "The chemical composition of distant clusters"
+                ],
+                answer: 1,
+                explanation: "Cosmological redshift is not caused by the Doppler effect of galaxies moving *through* space, but rather by the expansion of the space metric *between* us and the source during the light's journey."
+            },
+            {
+                id: 88,
+                category: "Cosmology",
+                question: "According to Einstein's General Theory of Relativity, what is gravity?",
+                options: [
+                    "An instantaneous attractive force acting at a distance",
+                    "The curvature of four-dimensional spacetime caused by mass and energy",
+                    "An exchange of photons between objects",
+                    "The pressure of space particles pushing objects together"
+                ],
+                answer: 1,
+                explanation: "General Relativity treats gravity as a geometric property: mass and energy warp the fabric of spacetime, and objects follow straight paths (geodesics) through this curved space."
+            },
+            {
+                id: 89,
+                category: "Cosmology",
+                question: "What is 'Gravitational Lensing'?",
+                options: [
+                    "The focusing of light inside a reflecting telescope",
+                    "The bending of light from a distant source around a massive foreground object",
+                    "The color distortion caused by atmospheric dispersion",
+                    "The alignment of planetary orbits"
+                ],
+                answer: 1,
+                explanation: "As predicted by General Relativity, massive objects like galaxies or clusters warp spacetime, bending the paths of light passing nearby and acting as a cosmic lens."
+            },
+            {
+                id: 90,
+                category: "Cosmology",
+                question: "What is the 'Hubble Time' (1 / H0) used to estimate?",
+                options: [
+                    "The lifetime of a main-sequence star",
+                    "The age of the Universe since the Big Bang",
+                    "The orbital period of a galaxy",
+                    "The time it takes to travel to the nearest star"
+                ],
+                answer: 1,
+                explanation: "If the expansion rate were constant, 1 / H0 (Hubble Time) would be the age of the Universe. It yields an estimate of roughly 14 billion years."
+            },
+            {
+                id: 91,
+                category: "Cosmology",
+                question: "What is the 'Albedo' of an astronomical body?",
+                options: [
+                    "The chemical density of its atmosphere",
+                    "The fraction of incident electromagnetic radiation reflected by the surface",
+                    "The temperature profile of its polar caps",
+                    "The magnetic field strength of the planet"
+                ],
+                answer: 1,
+                explanation: "Albedo is a measure of reflectivity. An albedo of 1 means 100% of incoming light is reflected, while 0 means all light is absorbed."
+            },
+            {
+                id: 92,
+                category: "Cosmology",
+                question: "Which of the following methods is most successful at discovering the majority of confirmed exoplanets to date?",
+                options: [
+                    "Direct Imaging",
+                    "Transit Method (monitoring a star's brightness dips)",
+                    "Radial Velocity (wobble method)",
+                    "Gravitational Microlensing"
+                ],
+                answer: 1,
+                explanation: "The transit method (used extensively by the Kepler and TESS space telescopes) monitors stars for periodic dips in brightness, accounting for the majority of discovered exoplanets."
+            },
+            {
+                id: 93,
+                category: "Cosmology",
+                question: "What is the 'Habitable Zone' (or Goldilocks Zone) of a star?",
+                options: [
+                    "The region inside a star's core where fusion is stable",
+                    "The range of distances from a star where liquid water can exist on a planet's surface",
+                    "The magnetic field boundary protecting planetary atmospheres",
+                    "The area of a galaxy with low stellar density"
+                ],
+                answer: 1,
+                explanation: "The habitable zone is the range of orbital distances where a planet's surface temperature allows liquid water to exist under standard atmospheric pressure."
+            },
+            {
+                id: 94,
+                category: "Cosmology",
+                question: "What is the 'Olbers' Paradox'?",
+                options: [
+                    "Why the universe is expanding if gravity is attractive",
+                    "Why the night sky is dark if the universe is infinite, static, and populated by infinite stars",
+                    "Why stars burn hydrogen before helium",
+                    "Why black holes emit radiation"
+                ],
+                answer: 1,
+                explanation: "Olbers' Paradox highlights that in an infinite, static, eternal universe, every line of sight should hit a star, making the night sky bright. The paradox is resolved because the universe is expanding and has a finite age."
+            },
+            {
+                id: 95,
+                category: "Cosmology",
+                question: "What are gravitational waves?",
+                options: [
+                    "Sound waves traveling through nebulae",
+                    "Ripples in the curvature of spacetime generated by accelerated massive objects like merging black holes",
+                    "Tidal forces exerted by the Moon",
+                    "Plasma waves in the solar wind"
+                ],
+                answer: 1,
+                explanation: "Gravitational waves are ripples in spacetime caused by energetic cosmic events (like merging binary black holes or neutron stars), first detected directly by LIGO in 2015."
+            },
+            {
+                id: 96,
+                category: "Cosmology",
+                question: "Which of the following describes a 'Closed Universe' geometry?",
+                options: [
+                    "A universe with flat geometry (Euclidean)",
+                    "A universe with positive curvature, where parallel lines eventually intersect, and expansion will eventually reverse into a Big Crunch",
+                    "A universe with negative curvature resembling a saddle",
+                    "A universe that is isolated from quantum mechanics"
+                ],
+                answer: 1,
+                explanation: "A closed universe has positive curvature (like a sphere). If gravity dominates over expansion, the geometry curves back on itself, leading to a eventual contraction phase."
+            },
+            {
+                id: 97,
+                category: "Cosmology",
+                question: "What is the 'Horizon Problem' in standard Big Bang cosmology?",
+                options: [
+                    "The difficulty of observing stars near the galactic horizon",
+                    "The mystery of why widely separated regions of the Cosmic Microwave Background have almost identical temperatures",
+                    "The limitation of telescopes due to diffraction limits",
+                    "The lack of magnetic monopoles in space"
+                ],
+                answer: 1,
+                explanation: "The horizon problem asks how regions on opposite sides of the visible universe have the same CMB temperature, given they were too far apart to exchange heat. This is solved by Cosmic Inflation."
+            },
+            {
+                id: 98,
+                category: "Cosmology",
+                question: "What theory proposes a brief period of exponential expansion in the very early universe to solve the Horizon and Flatness problems?",
+                options: [
+                    "Steady State Theory",
+                    "Cosmic Inflation",
+                    "Big Splat Theory",
+                    "Hawking Radiation"
+                ],
+                answer: 1,
+                explanation: "Cosmic Inflation describes a hyper-fast expansion phase (~10^-36 seconds after the Big Bang) that stretched the universe, smoothing out temperature differences and flattening its geometry."
+            },
+            {
+                id: 99,
+                category: "Cosmology",
+                question: "What is the Schwarzschild radius of Earth if it were compressed into a black hole? (Mass of Earth ≈ 6 x 10^24 kg)",
+                options: [
+                    "Approximately 9 millimeters",
+                    "Approximately 9 centimeters",
+                    "Approximately 9 meters",
+                    "Approximately 9 kilometers"
+                ],
+                answer: 0,
+                explanation: "Substituting Earth's mass into R_s = 2GM/c²: R_s ≈ 2 * (6.67e-11) * (6e24) / (3e8)² ≈ 8.9e-3 meters, which is approximately 9 millimeters (the size of a marble)."
+            },
+            {
+                id: 100,
+                category: "Cosmology",
+                question: "What is the 'Triple-Alpha' process?",
+                options: [
+                    "A fusion process where three hydrogen atoms form tritium",
+                    "A nuclear fusion reaction where three helium nuclei (alpha particles) are fused to form carbon-12",
+                    "The decay of uranium into lead",
+                    "The recombination of three quarks to form a baryon"
+                ],
+                answer: 1,
+                explanation: "The triple-alpha process is a nuclear fusion reaction that converts three helium-4 nuclei (alpha particles) into carbon-12, occurring in highly evolved red giant stars."
+            }
+        ];
+
+        // State variables
+        let currentCategory = 'all';
+        let currentQuestionIndex = 0;
+        let examMode = false;
+        let bookmarkedQuestions = [];
+        let studentAnswers = {}; // Saved answers: { questionId: selectedIndex }
+        let examTimerInterval = null;
+        let timeRemaining = 120 * 60; // 120 minutes in seconds
+
+        // Initialize App
+        window.onload = function() {
+            // Load saved state if any
+            loadProgress();
+            renderCategoryFilters();
+            buildJumpDropdown();
+            renderQuestion();
+            updateStats();
+            setupPrintLayout();
+            
+            // Event listeners for arrow keys
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowLeft') {
+                    navigateQuestion(-1);
+                } else if (e.key === 'ArrowRight') {
+                    navigateQuestion(1);
+                }
+            });
+        };
+
+        // Render Category Filters dynamically
+        function renderCategoryFilters() {
+            const categories = ["Celestial Mechanics", "Stellar Astrophysics", "Observational Astronomy", "Stellar Evolution", "Cosmology"];
+            const colors = {
+                "Celestial Mechanics": "indigo",
+                "Stellar Astrophysics": "sky",
+                "Observational Astronomy": "emerald",
+                "Stellar Evolution": "amber",
+                "Cosmology": "rose"
+            };
+            const icons = {
+                "Celestial Mechanics": "🪐",
+                "Stellar Astrophysics": "☀️",
+                "Observational Astronomy": "🔭",
+                "Stellar Evolution": "🚀",
+                "Cosmology": "✨"
+            };
+
+            const filterContainer = document.getElementById('topic-filters');
+            // Reset to just "All" first
+            filterContainer.innerHTML = `
+                <button onclick="filterCategory('all')" id="btn-cat-all" class="w-full text-left px-3 py-2 rounded-lg text-sm bg-indigo-900/40 text-indigo-300 font-medium transition flex justify-between items-center border border-indigo-800/30">
+                    <span>🌌 All Domains</span>
+                    <span class="bg-indigo-950 text-indigo-400 text-xs px-2 py-0.5 rounded-full" id="count-all">100</span>
+                </button>
+            `;
+
+            categories.forEach(cat => {
+                const count = QUESTIONS_DATABASE.filter(q => q.category === cat).length;
+                const col = colors[cat] || 'indigo';
+                const icon = icons[cat] || '⭐';
+                const btn = document.createElement('button');
+                btn.id = `btn-cat-${cat.replace(/\s+/g, '-').toLowerCase()}`;
+                btn.className = `w-full text-left px-3 py-2 rounded-lg text-sm bg-slate-950 hover:bg-slate-800 text-slate-400 transition flex justify-between items-center border border-transparent`;
+                btn.onclick = () => filterCategory(cat);
+                btn.innerHTML = `
+                    <span class="truncate">${icon} ${cat}</span>
+                    <span class="bg-slate-900 text-slate-500 text-xs px-2 py-0.5 rounded-full">${count}</span>
+                `;
+                filterContainer.appendChild(btn);
+            });
+        }
+
+        // Build Jump Dropdown
+        function buildJumpDropdown() {
+            const select = document.getElementById('jump-select');
+            select.innerHTML = '';
+            
+            // Get filtered list
+            const list = getFilteredQuestions();
+            list.forEach((q, index) => {
+                const option = document.createElement('option');
+                option.value = q.id;
+                option.textContent = `Q${q.id} (${q.category.substring(0, 8)}...)`;
+                select.appendChild(option);
+            });
+        }
+
+        // Get questions matching current category filter
+        function getFilteredQuestions() {
+            if (currentCategory === 'all') {
+                return QUESTIONS_DATABASE;
+            }
+            return QUESTIONS_DATABASE.filter(q => q.category === currentCategory);
+        }
+
+        // Render current question
+        function renderQuestion() {
+            const filtered = getFilteredQuestions();
+            if (filtered.length === 0) return;
+
+            // Ensure index bounds
+            if (currentQuestionIndex >= filtered.length) currentQuestionIndex = filtered.length - 1;
+            if (currentQuestionIndex < 0) currentQuestionIndex = 0;
+
+            const q = filtered[currentQuestionIndex];
+            
+            // Sync Jump selection
+            document.getElementById('jump-select').value = q.id;
+
+            // Render details
+            document.getElementById('q-category').textContent = q.category;
+            document.getElementById('q-number-title').textContent = `Question ${q.id} of 100`;
+            document.getElementById('q-text').textContent = q.question;
+
+            // Options
+            const container = document.getElementById('q-options-container');
+            container.innerHTML = '';
+
+            const alphabets = ['A', 'B', 'C', 'D'];
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `text-left p-4 rounded-xl border text-sm transition-all duration-150 flex items-start gap-3 w-full `;
+                
+                // Styling based on state (answered or not)
+                const isSelected = studentAnswers[q.id] === idx;
+                
+                if (examMode) {
+                    if (isSelected) {
+                        btn.className += " bg-indigo-900/30 border-indigo-500 text-indigo-300 ring-2 ring-indigo-500/50";
+                    } else {
+                        btn.className += " bg-slate-950 border-slate-800 text-slate-300 hover:bg-slate-800";
+                    }
+                } else {
+                    // Study Mode feedback
+                    const hasAnswered = studentAnswers[q.id] !== undefined;
+                    if (hasAnswered) {
+                        if (idx === q.answer) {
+                            // Correct option
+                            btn.className += " bg-emerald-950/40 border-emerald-500 text-emerald-300 ring-2 ring-emerald-500/30";
+                        } else if (isSelected) {
+                            // Incorrectly selected by student
+                            btn.className += " bg-red-950/40 border-red-500 text-red-300 ring-2 ring-red-500/30";
+                        } else {
+                            btn.className += " bg-slate-950 border-slate-800 text-slate-500 opacity-60";
+                        }
+                    } else {
+                        btn.className += " bg-slate-950 border-slate-800 text-slate-300 hover:bg-slate-800 hover:border-slate-700";
+                    }
+                }
+
+                btn.onclick = () => selectOption(q.id, idx);
+                btn.innerHTML = `
+                    <span class="flex-shrink-0 w-6 h-6 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-xs font-bold font-mono text-slate-400">${alphabets[idx]}</span>
+                    <span>${opt}</span>
+                `;
+                container.appendChild(btn);
+            });
+
+            // Handle Bookmarked indicator
+            const isBookmarked = bookmarkedQuestions.includes(q.id);
+            const btnBookmark = document.getElementById('btn-bookmark');
+            if (isBookmarked) {
+                btnBookmark.classList.remove('text-slate-400');
+                btnBookmark.classList.add('text-amber-400', 'bg-amber-950/30', 'border-amber-500');
+            } else {
+                btnBookmark.className = "p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 hover:text-amber-400 transition";
+            }
+
+            // Explanations display
+            const expBox = document.getElementById('explanation-box');
+            if (!examMode && studentAnswers[q.id] !== undefined) {
+                expBox.classList.remove('hidden');
+                const isCorrect = studentAnswers[q.id] === q.answer;
+                const badge = document.getElementById('explanation-badge');
+                if (isCorrect) {
+                    badge.textContent = "Correct";
+                    badge.className = "px-2.5 py-1 rounded text-xs font-bold uppercase bg-emerald-950 text-emerald-400 border border-emerald-500/30";
+                } else {
+                    badge.textContent = "Incorrect";
+                    badge.className = "px-2.5 py-1 rounded text-xs font-bold uppercase bg-red-950 text-red-400 border border-red-500/30";
+                }
+                document.getElementById('explanation-text').textContent = q.explanation;
+            } else {
+                expBox.classList.add('hidden');
+            }
+
+            // Nav buttons
+            document.getElementById('btn-prev').disabled = currentQuestionIndex === 0;
+            document.getElementById('btn-prev').style.opacity = currentQuestionIndex === 0 ? "0.4" : "1";
+        }
+
+        // Navigate between questions
+        function navigateQuestion(direction) {
+            const filtered = getFilteredQuestions();
+            const nextIdx = currentQuestionIndex + direction;
+            if (nextIdx >= 0 && nextIdx < filtered.length) {
+                currentQuestionIndex = nextIdx;
+                renderQuestion();
+            }
+        }
+
+        // Jump to target question
+        function jumpToQuestion(id) {
+            const filtered = getFilteredQuestions();
+            const targetIdx = filtered.findIndex(q => q.id === parseInt(id));
+            if (targetIdx !== -1) {
+                currentQuestionIndex = targetIdx;
+                renderQuestion();
+            }
+        }
+
+        // Handle user selecting an option
+        function selectOption(qId, optionIdx) {
+            // In study mode, you cannot change your answer once selected to enforce learning focus
+            if (!examMode && studentAnswers[qId] !== undefined) return;
+
+            studentAnswers[qId] = optionIdx;
+            saveProgress();
+            renderQuestion();
+            updateStats();
+        }
+
+        // Switch modes (Study vs Exam)
+        function switchMode(mode) {
+            const studyBtn = document.getElementById('btn-mode-study');
+            const examBtn = document.getElementById('btn-mode-exam');
+            const timerBox = document.getElementById('timer-box');
+
+            if (mode === 'study') {
+                examMode = false;
+                studyBtn.className = "px-4 py-1.5 rounded-full text-sm font-medium bg-indigo-600 text-white shadow-lg transition";
+                examBtn.className = "px-4 py-1.5 rounded-full text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition";
+                timerBox.classList.add('hidden');
+                clearInterval(examTimerInterval);
+            } else {
+                examMode = true;
+                examBtn.className = "px-4 py-1.5 rounded-full text-sm font-medium bg-indigo-600 text-white shadow-lg transition";
+                studyBtn.className = "px-4 py-1.5 rounded-full text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition";
+                timerBox.classList.remove('hidden');
+                startExamTimer();
+            }
+            renderQuestion();
+            updateStats();
+        }
+
+        // Exam timer controller
+        function startExamTimer() {
+            clearInterval(examTimerInterval);
+            timeRemaining = 120 * 60; // 2 hours
+            
+            examTimerInterval = setInterval(() => {
+                if (timeRemaining <= 0) {
+                    clearInterval(examTimerInterval);
+                    alert("Mock Exam Time is up! Returning to study summary.");
+                    switchMode('study');
+                } else {
+                    timeRemaining--;
+                    const mins = Math.floor(timeRemaining / 60);
+                    const secs = timeRemaining % 60;
+                    document.getElementById('exam-timer').textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                }
+            }, 1000);
+        }
+
+        // Category filtering engine
+        function filterCategory(cat) {
+            currentCategory = cat;
+            currentQuestionIndex = 0;
+            
+            // Highlight filter
+            const filterButtons = document.querySelectorAll('#topic-filters button');
+            filterButtons.forEach(btn => {
+                btn.className = btn.className.replace(/bg-indigo-900\/40|text-indigo-300|border-indigo-800\/30/g, 'bg-slate-950 text-slate-400 border-transparent');
+            });
+
+            const activeBtnId = cat === 'all' ? 'btn-cat-all' : `btn-cat-${cat.replace(/\s+/g, '-').toLowerCase()}`;
+            const activeBtn = document.getElementById(activeBtnId);
+            if (activeBtn) {
+                activeBtn.className = "w-full text-left px-3 py-2 rounded-lg text-sm bg-indigo-900/40 text-indigo-300 font-medium transition flex justify-between items-center border border-indigo-800/30";
+            }
+
+            document.getElementById('current-category-label').textContent = cat === 'all' ? 'All Topics' : cat;
+
+            buildJumpDropdown();
+            renderQuestion();
+        }
+
+        // Bookmark controller
+        function toggleBookmarkCurrent() {
+            const q = getFilteredQuestions()[currentQuestionIndex];
+            if (!q) return;
+
+            const bIndex = bookmarkedQuestions.indexOf(q.id);
+            if (bIndex === -1) {
+                bookmarkedQuestions.push(q.id);
+            } else {
+                bookmarkedQuestions.splice(bIndex, 1);
+            }
+            saveProgress();
+            renderQuestion();
+            renderBookmarks();
+        }
+
+        function removeBookmark(id) {
+            const index = bookmarkedQuestions.indexOf(id);
+            if (index !== -1) {
+                bookmarkedQuestions.splice(index, 1);
+                saveProgress();
+                renderQuestion();
+                renderBookmarks();
+            }
+        }
+
+        function renderBookmarks() {
+            const list = document.getElementById('bookmark-list');
+            document.getElementById('bookmark-count').textContent = bookmarkedQuestions.length;
+
+            if (bookmarkedQuestions.length === 0) {
+                list.innerHTML = `<p class="italic text-center py-4">No bookmarks added.</p>`;
+                return;
+            }
+
+            list.innerHTML = '';
+            bookmarkedQuestions.sort((a,b)=>a-b).forEach(id => {
+                const q = QUESTIONS_DATABASE.find(item => item.id === id);
+                if (q) {
+                    const row = document.createElement('div');
+                    row.className = "flex justify-between items-center p-2 rounded bg-slate-950 border border-slate-850 hover:bg-slate-800 transition";
+                    row.innerHTML = `
+                        <button onclick="jumpToQuestion(${q.id})" class="text-left font-semibold hover:text-indigo-400 truncate flex-grow">
+                            Q${q.id}: ${q.question.substring(0, 30)}...
+                        </button>
+                        <button onclick="removeBookmark(${q.id})" class="text-red-400 hover:text-red-500 font-bold ml-2">×</button>
+                    `;
+                    list.appendChild(row);
+                }
+            });
+        }
+
+        // Performance math & indicators
+        function updateStats() {
+            const totalAnswered = Object.keys(studentAnswers).length;
+            document.getElementById('badge-score-ratio').textContent = `Complete: ${totalAnswered}/100`;
+            const percent = Math.round((totalAnswered / 100) * 100);
+            document.getElementById('progress-percent').textContent = `${percent}%`;
+            document.getElementById('progress-bar-fill').style.width = `${percent}%`;
+
+            // Correct count
+            let correct = 0;
+            QUESTIONS_DATABASE.forEach(q => {
+                if (studentAnswers[q.id] !== undefined && studentAnswers[q.id] === q.answer) {
+                    correct++;
+                }
+            });
+
+            document.getElementById('stats-correct').textContent = correct;
+            const acc = totalAnswered > 0 ? Math.round((correct / totalAnswered) * 100) : 0;
+            document.getElementById('stats-accuracy').textContent = `${acc}%`;
+        }
+
+        // Storage Engine
+        function saveProgress() {
+            localStorage.setItem('hkoaa_progress_answers_2026', JSON.stringify(studentAnswers));
+            localStorage.setItem('hkoaa_progress_bookmarks_2026', JSON.stringify(bookmarkedQuestions));
+        }
+
+        function loadProgress() {
+            try {
+                const savedAnswers = localStorage.getItem('hkoaa_progress_answers_2026');
+                if (savedAnswers) studentAnswers = JSON.parse(savedAnswers);
+                
+                const savedBookmarks = localStorage.getItem('hkoaa_progress_bookmarks_2026');
+                if (savedBookmarks) bookmarkedQuestions = JSON.parse(savedBookmarks);
+                
+                renderBookmarks();
+            } catch (e) {
+                console.error("Local Storage not enabled or blocked: ", e);
+            }
+        }
+
+        function resetAll() {
+            if (confirm("Are you sure you want to clear all progress? This will reset all scores and bookmarks.")) {
+                studentAnswers = {};
+                bookmarkedQuestions = [];
+                localStorage.removeItem('hkoaa_progress_answers_2026');
+                localStorage.removeItem('hkoaa_progress_bookmarks_2026');
+                currentQuestionIndex = 0;
+                switchMode('study');
+                filterCategory('all');
+                renderBookmarks();
+                updateStats();
+            }
+        }
+
+        // Setup Print Layout for Print Mode (Paper Generation)
+        function setupPrintLayout() {
+            const printQuestionsList = document.getElementById('print-questions-list');
+            const printAnswersKey = document.getElementById('print-answers-key');
+            
+            printQuestionsList.innerHTML = '';
+            printAnswersKey.innerHTML = '';
+
+            const alphabets = ['A', 'B', 'C', 'D'];
+
+            QUESTIONS_DATABASE.forEach((q, index) => {
+                // Compile Questions Section
+                const card = document.createElement('div');
+                card.className = "print-card p-4 rounded-lg bg-white text-black border border-slate-300";
+                card.innerHTML = `
+                    <div class="font-bold text-sm mb-1">[${q.category}] Question ${q.id}</div>
+                    <div class="text-sm mb-3">${q.question}</div>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div>A. ${q.options[0]}</div>
+                        <div>B. ${q.options[1]}</div>
+                        <div>C. ${q.options[2]}</div>
+                        <div>D. ${q.options[3]}</div>
+                    </div>
+                `;
+                printQuestionsList.appendChild(card);
+
+                // Compile Answer Key Section
+                const keyItem = document.createElement('div');
+                keyItem.className = "p-2 border border-black/10 text-center";
+                keyItem.innerHTML = `<strong>Q${q.id}:</strong> ${alphabets[q.answer]}`;
+                printAnswersKey.appendChild(keyItem);
+            });
+        }
+    </script>
+</body>
+</html>
